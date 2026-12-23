@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANO AI 🐱</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff5fa;color:#44313e;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#ffb6d5;padding:20px;text-align:center;
+ border-radius:0 0 25px 25px;
+}
+h1{margin:0;color:#fff;font-size:30px}
+header p{color:#fff;margin:7px}
+.cat{font-size:100px;text-align:center;margin:22px}
+.status{text-align:center;color:#d65c99}
+#chat{
+ height:43vh;overflow:auto;padding:15px;
+}
+.msg{
+ padding:12px 15px;margin:10px 0;
+ border-radius:18px;max-width:85%;
+ line-height:1.5;
+}
+.bot{background:#ffe0ee;margin-right:auto}
+.user{background:#f6b8d4;margin-left:auto}
+.controls{padding:15px;display:flex;gap:8px}
+input{
+ flex:1;min-width:0;padding:14px;
+ border:2px solid #f5b5d1;border-radius:25px;
+ font-size:15px;outline:none;
+}
+button{
+ border:0;background:#ed80b0;color:white;
+ padding:13px;border-radius:22px;font-size:16px;
+}
+#voice{display:block;margin:5px auto 25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🐱 MANO AI 🎀</h1>
+<p>Your Cute Personal Assistant</p>
+</header>
+
+<div class="cat">🐱</div>
+<div class="status">● MANO is ready for you</div>
+
+<div id="chat">
+<div class="msg bot">
+Assalamualaikum! ❤️<br>
+Main MANO hoon. Aap mujhse baat karein!
+</div>
+</div>
+
+<div class="controls">
+<input id="message" placeholder="Talk to MANO...">
+<button onclick="send()">➤</button>
+</div>
+<button id="voice" onclick="listen()">🎙️ Speak to MANO</button>
+
+<script>
+const chat=document.getElementById("chat");
+
+function add(text,type){
+ let d=document.createElement("div");
+ d.className="msg "+type;
+ d.textContent=text;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function send(){
+ let box=document.getElementById("message");
+ let t=box.value.trim();
+ if(!t)return;
+ add(t,"user");
+ box.value="";
+
+ let reply="Main MANO hoon! ❤️ Abhi mera AI internet connection setup hona baqi hai.";
+ let s=t.toLowerCase();
+
+ if(s.includes("salam")||s.includes("hello"))
+ reply="Wa Alaikum Assalam! ❤️ Main MANO hoon!";
+ else if(s.includes("name"))
+ reply="Mera naam MANO AI hai! 🐱";
+ else if(s.includes("time"))
+ reply="Apne phone ki clock check karein! ⏰";
+ else if(s.includes("who are you"))
+ reply="Main MANO hoon, aapki cute AI assistant! 🎀";
+
+ add(reply,"bot");
+ speak(reply);
+}
+
+function speak(t){
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang="en-US";
+ u.rate=0.9;
+ let voices=speechSynthesis.getVoices();
+ let female=voices.find(v=>/female|zira|samantha/i.test(v.name));
+ if(female)u.voice=female;
+ speechSynthesis.speak(u);
+}
+
+function listen(){
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Voice recognition is not supported in this browser.");return;}
+ let r=new SR();
+ r.lang="ur-PK";
+ r.onresult=e=>{
+ document.getElementById("message").value=e.results[0][0].transcript;
+ send();
+ };
+ r.start();
+}
+</script>
+</body>
+</html>
