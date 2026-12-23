@@ -5,36 +5,44 @@ export default {
 
     if (url.pathname === "/api/chat" && request.method === "POST") {
       try {
-        const { message } = await request.json();
+        const body = await request.json();
+        const message = body.message;
+        const history = Array.isArray(body.history) ? body.history : [];
+        const fastMode = body.fastMode !== false;
 
         if (typeof message !== "string" || !message.trim()) {
           return Response.json({ error: "Message required" }, { status: 400 });
         }
 
-        const result = await env.AI.run(
-          "@cf/qwen/qwen3.8-27b",
-          {
-            messages: [
-              {
-                role: "system",
-                content: "You are MANO AI, a friendly helpful assistant. Reply in the same language as the user: Roman Urdu, Urdu, or English."
-              },
-              {
-                role: "user",
-                content: message.slice(0, 4000)
-              }
-            ]
-          }
-        );
+        const safeHistory = history
+          .filter(item =>
+            ["user", "assistant"].includes(item.role) &&
+            typeof item.content === "string"
+          )
+          .slice(-8)
+          .map(item => ({
+            role: item.role,
+            content: item.content.slice(0, 1500)
+          }));
 
-        const reply =
-          result.response ||
-          result.choices?.[0]?.message?.content;
+        const result = await env.AI.run("@cf/qwen/qwen3.8-27b", {
+          messages: [
+            {
+              role: "system",
+              content: fastMode
+                ? "You are MANO AI. Reply quickly, clearly and briefly. Match the user's language: Roman Urdu, Urdu or English. Be friendly and helpful."
+                : "You are MANO AI, a friendly helpful assistant. Match the user's language: Roman Urdu, Urdu or English. Explain clearly."
+            },
+            ...safeHistory,
+            { role: "user", content: message.slice(0, 4000) }
+          ],
+          max_tokens: fastMode ? 250 : 500,
+          temperature: 0.5
+        });
 
-        if (!reply) {
-          console.error("Unexpected AI response:", result);
-          throw new Error("Empty AI response");
-        }
+        const reply = result.response || result.choices?.[0]?.message?.content;
+
+        if (!reply) throw new Error("Empty AI response");
 
         return Response.json({ reply });
 
