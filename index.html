@@ -3,100 +3,45 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100914">
+<meta name="application-name" content="MANO AI">
+<meta name="description" content="MANO AI - Your Smart AI Assistant">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <title>MANO AI</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#100914;color:#fff;
- font-family:Arial,sans-serif;min-height:100vh;
-}
+body{margin:0;background:#100914;color:white;font-family:Arial,sans-serif}
 .app{max-width:700px;margin:auto;padding:15px}
-header{
- display:flex;align-items:center;gap:12px;
- padding:14px;background:#1c1021;
- border:1px solid #39213e;border-radius:20px;
-}
-.logo{
- width:48px;height:48px;border-radius:16px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#ff4ca3,#9b45ff);
- font-size:27px;
-}
-.brand{font-size:21px;font-weight:800}
+header{display:flex;align-items:center;gap:12px;padding:14px;background:#1c1021;border:1px solid #39213e;border-radius:20px}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#ff4ca3,#9b45ff);font-size:27px}
+.brand{font-size:21px;font-weight:bold}
 .sub{font-size:12px;color:#c6a9ca;margin-top:4px}
 .status{margin-left:auto;color:#7affb1;font-size:12px}
-.hero{
- margin:18px 0;padding:22px 15px;text-align:center;
- border-radius:25px;
- background:linear-gradient(145deg,#35113b,#171020);
- border:1px solid #66346c;
-}
+.hero{margin:18px 0;padding:22px 15px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#35113b,#171020);border:1px solid #66346c}
 .cat{font-size:55px}
-.hero h2{margin:8px 0;color:#ff9bd2}
+.hero h2{color:#ff9bd2}
 .hero p{color:#d6bfdc;font-size:13px}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-button{cursor:pointer}
-.quick button,.tool{
- background:#24152b;color:#ffc4e7;
- border:1px solid #61376a;border-radius:30px;
- padding:10px 13px;
-}
-.chat{
- height:42vh;min-height:280px;overflow-y:auto;
- padding:12px 2px;
-}
-.msg{
- max-width:90%;padding:13px 15px;
- border-radius:18px;margin:10px 0;
- white-space:pre-wrap;line-height:1.5;
- overflow-wrap:anywhere;
-}
+.quick,.tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button,.tool{cursor:pointer;background:#291b31;color:#ffc4e7;border:1px solid #65406b;border-radius:15px;padding:12px}
+.chat{height:42vh;min-height:280px;overflow-y:auto;padding:10px 2px}
+.msg{max-width:90%;padding:13px 15px;border-radius:18px;margin:10px 0;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
 .bot{background:#291b31;border:1px solid #51365b}
-.user{
- margin-left:auto;
- background:linear-gradient(135deg,#c52b91,#7939c8);
-}
-.msg img{max-width:100%;max-height:220px;border-radius:12px}
+.user{margin-left:auto;background:linear-gradient(135deg,#c52b91,#7939c8)}
 .controls{display:flex;gap:8px;margin-top:10px}
-input[type=text]{
- flex:1;min-width:0;padding:15px;
- border-radius:16px;border:1px solid #65406b;
- background:#211628;color:white;font-size:15px;
- outline:none;
-}
-.send,.mic,.speak{
- border:0;border-radius:15px;
- background:linear-gradient(135deg,#ff4ca3,#a344ff);
- color:white;padding:0 17px;font-weight:bold;
-}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.tool{font-size:13px}
-.mic,.speak{padding:13px;margin-top:10px}
-.speak{background:#34203e;border:1px solid #87518d}
-#preview{
- display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;
-}
-.previewItem{
- background:#291b31;border:1px solid #65406b;
- padding:8px;border-radius:12px;font-size:12px;
-}
-.previewItem button{
- background:none;color:#ff9bd2;border:0;margin-left:8px;
-}
-.small{
- color:#b99dbd;text-align:center;
- font-size:11px;margin-top:15px;
-}
+input[type=text]{flex:1;min-width:0;padding:15px;border-radius:16px;border:1px solid #65406b;background:#211628;color:white;font-size:15px}
+.send,.mic{background:linear-gradient(135deg,#ff4ca3,#a344ff);color:white;border:0;font-weight:bold}
+.mic{flex:1}
+#preview{font-size:12px;color:#ffaddb;margin:10px 0}
+.small{text-align:center;color:#b99dbd;font-size:11px;margin-top:15px}
 .owner{color:#ffaddb;font-weight:bold}
 </style>
 </head>
 
 <body>
 <div class="app">
-
 <header>
  <div class="logo">🐱</div>
  <div>
@@ -125,37 +70,27 @@ input[type=text]{
 Main MANO hoon. Aap mujhse kya poochna chahte hain? 😊</div>
 </div>
 
-<div id="preview"></div>
-
 <div class="tools">
  <label class="tool" for="imageInput">🖼️ Picture</label>
  <input id="imageInput" type="file" accept="image/*" hidden>
-
  <label class="tool" for="fileInput">📎 File</label>
  <input id="fileInput" type="file" hidden>
-
- <button class="tool" onclick="addVideoLink()">🎬 Video Link</button>
+ <button onclick="addVideoLink()">🎬 Video Link</button>
 </div>
 
+<div id="preview"></div>
+
 <div class="controls">
- <input type="text" id="message"
- placeholder="Talk to MANO..." autocomplete="off">
+ <input type="text" id="message" placeholder="Talk to MANO..." autocomplete="off">
  <button class="send" onclick="sendMessage()">➤</button>
 </div>
 
 <div class="controls">
- <button class="mic" style="flex:1" onclick="startMic()">
- 🎤 Speak to MANO
- </button>
- <button class="speak" style="flex:1" id="speakButton"
- onclick="toggleSpeak()">
- 🔊 Speak: ON
- </button>
+ <button class="mic" onclick="startMic()">🎤 Speak to MANO</button>
+ <button id="speakButton" onclick="toggleSpeak()">🔊 Speak ON</button>
 </div>
 
-<div class="small">
-MANO AI • Admin & Owner Mustafa • Made with ❤️
-</div>
+<div class="small">MANO AI • Admin Mustafa • Made with ❤️</div>
 </div>
 
 <script>
@@ -169,160 +104,116 @@ let busy=false;
 let speakEnabled=true;
 let attachments=[];
 
+function cleanText(t){
+ return t.replace(/\*\*(.*?)\*\*/gs,"$1")
+         .replace(/\*(.*?)\*/gs,"$1")
+         .replace(/__(.*?)__/gs,"$1")
+         .replace(/~~(.*?)~~/gs,"$1");
+}
+
 function addMessage(text,type){
  const div=document.createElement("div");
  div.className="msg "+type;
- div.textContent=text;
+ div.textContent=cleanText(text);
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
  return div;
 }
 
-function quick(text){
- input.value=text;
- sendMessage();
-}
+function quick(t){input.value=t;sendMessage();}
 
 function toggleSpeak(){
  speakEnabled=!speakEnabled;
  document.getElementById("speakButton").textContent=
-  speakEnabled?"🔊 Speak: ON":"🔇 Speak: OFF";
-
- if(!speakEnabled && "speechSynthesis" in window){
-  speechSynthesis.cancel();
- }
+ speakEnabled?"🔊 Speak ON":"🔇 Speak OFF";
+ if(!speakEnabled) speechSynthesis.cancel();
 }
 
-function speak(text){
+function speak(t){
  if(!speakEnabled || !("speechSynthesis" in window))return;
-
  speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="ur-PK";
- utterance.rate=0.90;
- utterance.pitch=1.12;
- utterance.volume=1;
+ const u=new SpeechSynthesisUtterance(cleanText(t));
+ u.lang="ur-PK";
+ u.rate=.9;
+ u.pitch=1.1;
+ const v=speechSynthesis.getVoices();
+ const found=v.find(x=>x.lang.toLowerCase().startsWith("ur"));
+ if(found)u.voice=found;
+ speechSynthesis.speak(u);
+}
 
- const voices=speechSynthesis.getVoices();
- const voice=voices.find(v=>v.lang.toLowerCase().startsWith("ur"));
- if(voice)utterance.voice=voice;
-
- speechSynthesis.speak(utterance);
+function isOwnerQuestion(t){
+ return /\b(owner|admin|creator|who made you|who created you)\b/i.test(t);
 }
 
 function showAttachments(){
- preview.innerHTML="";
- attachments.forEach((file,index)=>{
-  const item=document.createElement("div");
-  item.className="previewItem";
-  item.textContent="📎 "+file.name;
-
-  const remove=document.createElement("button");
-  remove.textContent="✕";
-  remove.onclick=()=>{
-   attachments.splice(index,1);
-   showAttachments();
-  };
-
-  item.appendChild(remove);
-  preview.appendChild(item);
- });
+ preview.textContent=attachments.map((f,i)=>
+  "📎 "+f.name+"  "
+ ).join(" | ");
 }
 
-document.getElementById("imageInput").addEventListener("change",e=>{
- const files=Array.from(e.target.files||[]);
- attachments.push(...files);
+document.getElementById("imageInput").onchange=e=>{
+ attachments.push(...Array.from(e.target.files||[]));
  showAttachments();
  e.target.value="";
-});
+};
 
-document.getElementById("fileInput").addEventListener("change",e=>{
- const files=Array.from(e.target.files||[]);
- attachments.push(...files);
+document.getElementById("fileInput").onchange=e=>{
+ attachments.push(...Array.from(e.target.files||[]));
  showAttachments();
  e.target.value="";
-});
+};
 
 function addVideoLink(){
  const link=prompt("Video link paste karein:");
- if(!link)return;
- input.value+=(input.value?" ":"")+link.trim();
- input.focus();
-}
-
-function isOwnerQuestion(text){
- return /\b(owner|admin|creator|made you|who created you)\b/i.test(text);
+ if(link)input.value+=(input.value?" ":"")+link.trim();
 }
 
 async function sendMessage(){
  const message=input.value.trim();
- if((!message && !attachments.length)||busy)return;
+ if((!message&&!attachments.length)||busy)return;
 
- const selectedFiles=[...attachments];
+ const files=[...attachments];
  input.value="";
  attachments=[];
  showAttachments();
 
- addMessage(message || "Attachment sent","user");
-
- selectedFiles.forEach(file=>{
-  const info=addMessage("📎 "+file.name+" ("+
-   Math.round(file.size/1024)+" KB)","user");
-
-  if(file.type.startsWith("image/")){
-   const img=document.createElement("img");
-   img.alt=file.name;
-   img.src=URL.createObjectURL(file);
-   info.appendChild(document.createElement("br"));
-   info.appendChild(img);
-  }
- });
+ addMessage(message||"Attachment sent","user");
+ files.forEach(f=>addMessage("📎 "+f.name,"user"));
 
  if(isOwnerQuestion(message)){
-  const answer="Mera Admin aur Owner Mustafa hai. ❤️";
-  addMessage(answer,"bot");
-  speak(answer);
+  const a="Mera Admin aur Owner Mustafa hai. ❤️";
+  addMessage(a,"bot");
+  speak(a);
   return;
  }
 
- const attachmentNote=selectedFiles.length
-  ? "\nAttached files: "+selectedFiles.map(f=>f.name).join(", ")
-  : "";
-
- const fullMessage=(message||"Please see my attached files.")+attachmentNote;
+ const fullMessage=(message||"Please see my attached files.")+
+  (files.length?"\nAttached files: "+files.map(f=>f.name).join(", "):"");
 
  history.push({role:"user",content:fullMessage});
  const loading=addMessage("MANO is thinking... 💗","bot");
  busy=true;
 
  try{
-  const response=await fetch(API,{
+  const r=await fetch(API,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
     message:fullMessage,
     history:history.slice(-8),
-    fastMode:true,
-    attachments:selectedFiles.map(f=>({
-     name:f.name,
-     type:f.type,
-     size:f.size
-    }))
+    fastMode:true
    })
   });
+  if(!r.ok)throw Error("Server error");
+  const d=await r.json();
+  if(!d.reply)throw Error("Empty reply");
 
-  if(!response.ok)throw new Error("Server error");
-
-  const data=await response.json();
-  if(!data.reply)throw new Error("No reply");
-
-  loading.textContent=data.reply;
-  history.push({role:"assistant",content:data.reply});
-  speak(data.reply);
-
- }catch(error){
-  loading.textContent=
-   "Sorry! MANO abhi busy hai. Thori dair baad try karein. ❤️";
+  loading.textContent=cleanText(d.reply);
+  history.push({role:"assistant",content:d.reply});
+  speak(d.reply);
+ }catch(e){
+  loading.textContent="MANO abhi busy hai. Thori dair baad try karein. ❤️";
  }finally{
   busy=false;
   chat.scrollTop=chat.scrollHeight;
@@ -330,36 +221,27 @@ async function sendMessage(){
 }
 
 function startMic(){
- const Recognition=window.SpeechRecognition||
-  window.webkitSpeechRecognition;
-
- if(!Recognition){
-  alert("Voice input is not supported in this browser.");
-  return;
- }
-
- const recognition=new Recognition();
- recognition.lang="ur-PK";
- recognition.interimResults=false;
-
- recognition.onresult=event=>{
-  input.value=event.results[0][0].transcript;
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){alert("Voice input is not supported in this browser.");return;}
+ const rec=new R();
+ rec.lang="ur-PK";
+ rec.interimResults=false;
+ rec.onresult=e=>{
+  input.value=e.results[0][0].transcript;
   sendMessage();
  };
-
- recognition.onerror=()=>{
-  alert("Microphone error. Please try again.");
- };
-
- recognition.start();
+ rec.onerror=()=>alert("Microphone error. Please try again.");
+ rec.start();
 }
 
 input.addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
 
-if("speechSynthesis" in window){
- speechSynthesis.getVoices();
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js").catch(console.error);
+ });
 }
 </script>
 </body>
