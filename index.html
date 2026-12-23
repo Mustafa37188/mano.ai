@@ -163,6 +163,7 @@ form.addEventListener("submit",async(e)=>{
 
   const reply=data.reply||"Sorry, I could not answer. Please try again.";
   addMessage(reply,"bot");
+speak(reply);
  }catch(error){
   addMessage("Sorry! MANO is temporarily unavailable. Please try again.","bot");
  }finally{
