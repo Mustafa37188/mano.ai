@@ -108,6 +108,31 @@ const typing=document.getElementById("typing");
 const welcome=document.getElementById("welcome");
 
 function addMessage(text,who){
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+
+  const femaleVoice = voices.find(v =>
+    /female|zira|samantha|susan|karen|google uk english female/i.test(v.name)
+  );
+
+  if (femaleVoice) {
+    speech.voice = femaleVoice;
+  }
+
+  speech.lang = /[\u0600-\u06FF]/.test(text) ? "ur-PK" : "en-US";
+  speech.rate = 0.9;
+  speech.pitch = 1.15;
+
+  speechSynthesis.speak(speech);
+}
+
  welcome.style.display="none";
  const div=document.createElement("div");
  div.className="msg "+who;
