@@ -129,6 +129,41 @@ async function sendMessage(){
  finally{document.getElementById('sendBtn').disabled=false;main.scrollTop=main.scrollHeight;}
 }
 async function makeImage(){
+async function makeImage() {
+  const input = document.getElementById('message');
+  const prompt = input.value.trim();
+
+  if (!prompt) {
+    input.focus();
+    input.placeholder = 'Write your picture description first...';
+    return;
+  }
+
+  addMessage('🎨 Create image: ' + prompt, 'user');
+  input.value = '';
+
+  const loading = addMessage('Creating your picture…', 'bot');
+
+  try {
+    const r = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Generation failed');
+
+    loading.textContent = 'Your picture is ready 💜';
+
+    const img = document.createElement('img');
+    img.src = data.dataURI;
+    loading.appendChild(img);
+  } catch (e) {
+    loading.textContent = 'Sorry! ' + e.message;
+  }
+}
+
  const input=document.getElementById('message');
  const prompt=input.value.trim();
  if(!prompt){input.focus();input.placeholder='First write what picture you want…';return;}
