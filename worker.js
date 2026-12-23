@@ -1,4 +1,28 @@
 
+if (request.method === "POST" && url.pathname === "/api/generate") {
+  try {
+    const { prompt } = await request.json();
+
+    if (typeof prompt !== "string" || !prompt.trim()) {
+      return Response.json({ error: "Please enter a description." }, { status: 400 });
+    }
+
+    const result = await env.AI.run(
+      "@cf/black-forest-labs/flux-1-schnell",
+      { prompt: prompt.trim().slice(0, 2048), steps: 4 }
+    );
+
+    if (!result?.image) throw new Error("No image returned");
+
+    return Response.json({
+      dataURI: `data:image/jpeg;base64,${result.image}`
+    });
+  } catch (error) {
+    console.error("Image generation:", error);
+    return Response.json({ error: "Image generation failed. Check Workers AI." }, { status: 500 });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
