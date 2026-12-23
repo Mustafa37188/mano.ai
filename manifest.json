@@ -1,0 +1,21 @@
+
+{
+  "id": "/",
+  "name": "MANO AI",
+  "short_name": "MANO",
+  "description": "Your Smart AI Assistant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100914",
+  "theme_color": "#100914",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
