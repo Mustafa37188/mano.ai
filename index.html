@@ -4,121 +4,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MANO AI 🐱</title>
+<title>MANO AI</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#fff5fa;color:#44313e;
- font-family:Arial,sans-serif;
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#fff7fb,#f4f0ff);
+ color:#302638;min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{
+ width:100%;max-width:600px;min-height:100vh;
+ display:flex;flex-direction:column;
+ background:rgba(255,255,255,.75);
 }
 header{
- background:#ffb6d5;padding:20px;text-align:center;
- border-radius:0 0 25px 25px;
+ padding:18px;display:flex;align-items:center;
+ gap:12px;border-bottom:1px solid #f1e6f0;
+ background:#fff9fd;
 }
-h1{margin:0;color:#fff;font-size:30px}
-header p{color:#fff;margin:7px}
-.cat{font-size:100px;text-align:center;margin:22px}
-.status{text-align:center;color:#d65c99}
+.avatar{
+ width:55px;height:55px;border-radius:50%;
+ background:#fce7f3;display:grid;place-items:center;
+ font-size:34px;border:2px solid white;
+ box-shadow:0 3px 12px #eacde2;
+}
+header h2{margin:0;font-size:21px;color:#c34d91}
+header p{margin:4px 0 0;font-size:12px;color:#8d7b89}
+.status{margin-left:auto;color:#3b9b72;font-size:12px}
+.welcome{text-align:center;padding:28px 15px 12px}
+.cat{
+ font-size:65px;display:inline-block;
+ background:#fff;border-radius:50%;
+ padding:15px;box-shadow:0 5px 25px #ead9e9;
+}
+.welcome h2{color:#c34d91;margin:12px 0 5px}
+.welcome p{color:#8d7b89;font-size:14px}
 #chat{
- height:43vh;overflow:auto;padding:15px;
+ flex:1;padding:16px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:13px;
 }
 .msg{
- padding:12px 15px;margin:10px 0;
- border-radius:18px;max-width:85%;
- line-height:1.5;
+ max-width:85%;padding:12px 15px;
+ border-radius:18px;line-height:1.5;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:15px;
 }
-.bot{background:#ffe0ee;margin-right:auto}
-.user{background:#f6b8d4;margin-left:auto}
-.controls{padding:15px;display:flex;gap:8px}
+.user{align-self:flex-end;background:#f7d9eb}
+.bot{align-self:flex-start;background:white;border:1px solid #f1e5ef}
+#typing{display:none;color:#a17c97;padding:5px 18px;font-size:13px}
+form{
+ display:flex;gap:8px;padding:13px;
+ background:white;border-top:1px solid #f1e6f0;
+}
 input{
- flex:1;min-width:0;padding:14px;
- border:2px solid #f5b5d1;border-radius:25px;
- font-size:15px;outline:none;
+ flex:1;min-width:0;border:1px solid #ead9e8;
+ border-radius:25px;padding:14px;font-size:15px;outline:none;
 }
 button{
- border:0;background:#ed80b0;color:white;
- padding:13px;border-radius:22px;font-size:16px;
+ border:0;border-radius:50%;width:48px;height:48px;
+ background:#d85a9d;color:white;font-size:19px;
+ cursor:pointer;
 }
-#voice{display:block;margin:5px auto 25px}
+button:disabled{opacity:.5}
+#mic{background:#9270c7}
+footer{text-align:center;padding:8px;color:#aa98a8;font-size:11px}
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-<h1>🐱 MANO AI 🎀</h1>
-<p>Your Cute Personal Assistant</p>
+ <div class="avatar">🐱</div>
+ <div>
+  <h2>MANO AI</h2>
+  <p>Your friendly AI assistant</p>
+ </div>
+ <div class="status">● Online</div>
 </header>
 
-<div class="cat">🐱</div>
-<div class="status">● MANO is ready for you</div>
+<section class="welcome" id="welcome">
+ <div class="cat">🐱</div>
+ <h2>Hi! I'm MANO ❤️</h2>
+ <p>Ask me anything. Urdu, Roman Urdu or English!</p>
+</section>
 
-<div id="chat">
-<div class="msg bot">
-Assalamualaikum! ❤️<br>
-Main MANO hoon. Aap mujhse baat karein!
-</div>
-</div>
+<div id="chat"></div>
+<div id="typing">MANO is thinking...</div>
 
-<div class="controls">
-<input id="message" placeholder="Talk to MANO...">
-<button onclick="send()">➤</button>
+<form id="form">
+ <button type="button" id="mic" title="Voice input">🎙️</button>
+ <input id="message" placeholder="Message MANO..." autocomplete="off">
+ <button id="send" type="submit">➤</button>
+</form>
+<footer>MANO AI · Made with ❤️</footer>
 </div>
-<button id="voice" onclick="listen()">🎙️ Speak to MANO</button>
 
 <script>
 const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const input=document.getElementById("message");
+const send=document.getElementById("send");
+const typing=document.getElementById("typing");
+const welcome=document.getElementById("welcome");
 
-function add(text,type){
- let d=document.createElement("div");
- d.className="msg "+type;
- d.textContent=text;
- chat.appendChild(d);
+function addMessage(text,who){
+ welcome.style.display="none";
+ const div=document.createElement("div");
+ div.className="msg "+who;
+ div.textContent=text;
+ chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
 }
 
-function send(){
- let box=document.getElementById("message");
- let t=box.value.trim();
- if(!t)return;
- add(t,"user");
- box.value="";
+form.addEventListener("submit",async(e)=>{
+ e.preventDefault();
+ const message=input.value.trim();
+ if(!message)return;
 
- let reply="Main MANO hoon! ❤️ Abhi mera AI internet connection setup hona baqi hai.";
- let s=t.toLowerCase();
+ addMessage(message,"user");
+ input.value="";
+ send.disabled=true;
+ typing.style.display="block";
 
- if(s.includes("salam")||s.includes("hello"))
- reply="Wa Alaikum Assalam! ❤️ Main MANO hoon!";
- else if(s.includes("name"))
- reply="Mera naam MANO AI hai! 🐱";
- else if(s.includes("time"))
- reply="Apne phone ki clock check karein! ⏰";
- else if(s.includes("who are you"))
- reply="Main MANO hoon, aapki cute AI assistant! 🎀";
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
 
- add(reply,"bot");
- speak(reply);
-}
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"AI request failed");
 
-function speak(t){
- let u=new SpeechSynthesisUtterance(t);
- u.lang="en-US";
- u.rate=0.9;
- let voices=speechSynthesis.getVoices();
- let female=voices.find(v=>/female|zira|samantha/i.test(v.name));
- if(female)u.voice=female;
- speechSynthesis.speak(u);
-}
+  const reply=data.reply||"Sorry, I could not answer. Please try again.";
+  addMessage(reply,"bot");
+ }catch(error){
+  addMessage("Sorry! MANO is temporarily unavailable. Please try again.","bot");
+ }finally{
+  typing.style.display="none";
+  send.disabled=false;
+  input.focus();
+ }
+});
 
-function listen(){
- let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert("Voice recognition is not supported in this browser.");return;}
- let r=new SR();
- r.lang="ur-PK";
- r.onresult=e=>{
- document.getElementById("message").value=e.results[0][0].transcript;
- send();
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById("mic").addEventListener("click",()=>{
+ if(!SpeechRecognition){
+  addMessage("Voice input is not supported in this browser. Try Chrome.","bot");
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang="ur-PK";
+ recognition.onresult=(event)=>{
+  input.value=event.results[0][0].transcript;
  };
- r.start();
-}
+ recognition.onerror=()=>{
+  addMessage("Voice input could not start. Please try again.","bot");
+ };
+ recognition.start();
+});
+
 </script>
 </body>
 </html>
