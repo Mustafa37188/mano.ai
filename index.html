@@ -3,100 +3,88 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d16">
 <title>MANO AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(145deg,#fff7fb,#f4f0ff);
- color:#302638;min-height:100vh;
- display:flex;justify-content:center;
-}
-.app{
- width:100%;max-width:600px;min-height:100vh;
- display:flex;flex-direction:column;
- background:rgba(255,255,255,.75);
-}
-header{
- padding:18px;display:flex;align-items:center;
- gap:12px;border-bottom:1px solid #f1e6f0;
- background:#fff9fd;
-}
-.avatar{
- width:55px;height:55px;border-radius:50%;
- background:#fce7f3;display:grid;place-items:center;
- font-size:34px;border:2px solid white;
- box-shadow:0 3px 12px #eacde2;
-}
-header h2{margin:0;font-size:21px;color:#c34d91}
-header p{margin:4px 0 0;font-size:12px;color:#8d7b89}
-.status{margin-left:auto;color:#3b9b72;font-size:12px}
-.welcome{text-align:center;padding:28px 15px 12px}
-.cat{
- font-size:65px;display:inline-block;
- background:#fff;border-radius:50%;
- padding:15px;box-shadow:0 5px 25px #ead9e9;
-}
-.welcome h2{color:#c34d91;margin:12px 0 5px}
-.welcome p{color:#8d7b89;font-size:14px}
-#chat{
- flex:1;padding:16px;overflow-y:auto;
- display:flex;flex-direction:column;gap:13px;
-}
-.msg{
- max-width:85%;padding:12px 15px;
- border-radius:18px;line-height:1.5;
- white-space:pre-wrap;overflow-wrap:anywhere;
- font-size:15px;
-}
-.user{align-self:flex-end;background:#f7d9eb}
-.bot{align-self:flex-start;background:white;border:1px solid #f1e5ef}
-#typing{display:none;color:#a17c97;padding:5px 18px;font-size:13px}
-form{
- display:flex;gap:8px;padding:13px;
- background:white;border-top:1px solid #f1e6f0;
-}
-input{
- flex:1;min-width:0;border:1px solid #ead9e8;
- border-radius:25px;padding:14px;font-size:15px;outline:none;
-}
-button{
- border:0;border-radius:50%;width:48px;height:48px;
- background:#d85a9d;color:white;font-size:19px;
- cursor:pointer;
-}
-button:disabled{opacity:.5}
-#mic{background:#9270c7}
-footer{text-align:center;padding:8px;color:#aa98a8;font-size:11px}
+body{margin:0;background:#090b13;color:#f7f4ff;font-family:Arial,sans-serif}
+.app{max-width:760px;height:100dvh;margin:auto;display:flex;flex-direction:column;background:linear-gradient(145deg,#15182a,#0b0d16);overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#15182a;border-bottom:1px solid #292d43}
+.avatar{width:49px;height:49px;border-radius:16px;background:#f5dced;display:grid;place-items:center;font-size:29px}
+.brand{flex:1}
+.brand h2{margin:0;letter-spacing:1px;color:#e8b5ed}
+.brand p{margin:5px 0 0;font-size:12px;color:#aaa9c3}
+.online{font-size:11px;color:#8ce5bd}
+#chat{flex:1;overflow-y:auto;padding:17px 14px;display:flex;flex-direction:column;gap:12px}
+.welcome{text-align:center;margin:auto;padding:20px}
+.cat{font-size:75px}
+.welcome h1{color:#e8b5ed;font-size:27px}
+.welcome p{color:#aaa9c3;line-height:1.6;font-size:14px}
+.msg{max-width:88%;padding:13px 15px;border-radius:17px;line-height:1.55;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:linear-gradient(135deg,#7957b9,#57428d);border-bottom-right-radius:5px}
+.bot{align-self:flex-start;background:#202337;border:1px solid #343951;border-bottom-left-radius:5px}
+.speaker{display:block;margin-top:9px;background:#34304b;color:#f1c8ef;border:0;border-radius:20px;padding:8px 12px}
+.typing{display:none;padding:7px 16px;color:#c9a9e5;font-size:12px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:10px 12px}
+.quick button{white-space:nowrap;background:#202337;color:#e6c9f0;border:1px solid #393451;border-radius:20px;padding:9px 13px}
+.composer{padding:11px;background:#15182a;border-top:1px solid #292d43}
+.controls{display:flex;gap:8px;align-items:center}
+input{flex:1;min-width:0;padding:15px;border:1px solid #393d56;border-radius:25px;outline:none;background:#22263a;color:white;font-size:15px}
+input::placeholder{color:#a5a4bb}
+.action{width:46px;height:46px;flex-shrink:0;border:0;border-radius:50%;background:#a65fc0;color:white;font-size:19px}
+.mic{background:#5550a2}
+.action:disabled{opacity:.5}
+.settings{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 3px 0;color:#aaa9c3;font-size:12px}
+.settings button{background:none;border:0;color:#e5b8ed;font-size:12px}
+footer{text-align:center;padding:8px;color:#77768f;font-size:10px}
+button{cursor:pointer}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
  <div class="avatar">🐱</div>
- <div>
+ <div class="brand">
   <h2>MANO AI</h2>
-  <p>Your friendly AI assistant</p>
+  <p>Your smart personal assistant</p>
  </div>
- <div class="status">● Online</div>
+ <div class="online">● Online</div>
 </header>
 
-<section class="welcome" id="welcome">
- <div class="cat">🐱</div>
- <h2>Hi! I'm MANO ❤️</h2>
- <p>Ask me anything. Urdu, Roman Urdu or English!</p>
-</section>
+<div id="chat">
+ <div class="welcome" id="welcome">
+  <div class="cat">🐱🎧</div>
+  <h1>Hey! I'm MANO</h1>
+  <p>Your AI assistant.<br>Urdu · Roman Urdu · English</p>
+ </div>
+</div>
 
-<div id="chat"></div>
-<div id="typing">MANO is thinking...</div>
+<div class="quick" id="quick">
+ <button data-prompt="Hello MANO!">👋 Hello</button>
+ <button data-prompt="Tell me something interesting">✨ Interesting fact</button>
+ <button data-prompt="Help me with something">💡 Help me</button>
+ <button data-prompt="Aaj ka din kaisa hai?">🌸 Talk to me</button>
+</div>
 
-<form id="form">
- <button type="button" id="mic" title="Voice input">🎙️</button>
- <input id="message" placeholder="Message MANO..." autocomplete="off">
- <button id="send" type="submit">➤</button>
-</form>
-<footer>MANO AI · Made with ❤️</footer>
+<div class="typing" id="typing">MANO is thinking... ✨</div>
+
+<div class="composer">
+ <form class="controls" id="form">
+  <button class="action mic" id="mic" type="button">🎙️</button>
+  <input id="message" placeholder="Message MANO..." autocomplete="off">
+  <button class="action" id="send" type="submit">➤</button>
+ </form>
+ <div class="settings">
+  <span id="modeLabel">⚡ Fast Reply ON</span>
+  <span>
+   <button id="fastToggle" type="button">Fast: ON</button>
+   <button id="voiceToggle" type="button">🔊 Voice: ON</button>
+   <button id="clearChat" type="button">🗑 Clear</button>
+  </span>
+ </div>
+</div>
+<footer>MANO AI © 2026 · AI answers may need checking</footer>
 </div>
 
 <script>
@@ -105,91 +93,159 @@ const form=document.getElementById("form");
 const input=document.getElementById("message");
 const send=document.getElementById("send");
 const typing=document.getElementById("typing");
-const welcome=document.getElementById("welcome");
+const voiceToggle=document.getElementById("voiceToggle");
+const fastToggle=document.getElementById("fastToggle");
+const modeLabel=document.getElementById("modeLabel");
+
+let voiceEnabled=true;
+let fastMode=true;
+let history=[];
+let busy=false;
 
 function addMessage(text,who){
-function speak(text) {
-  if (!("speechSynthesis" in window)) {
-    return;
-  }
+ const welcome=document.getElementById("welcome");
+ if(welcome)welcome.remove();
 
-  speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(text);
-  const voices = speechSynthesis.getVoices();
-
-  const femaleVoice = voices.find(v =>
-    /female|zira|samantha|susan|karen|google uk english female/i.test(v.name)
-  );
-
-  if (femaleVoice) {
-    speech.voice = femaleVoice;
-  }
-
-  speech.lang = /[\u0600-\u06FF]/.test(text) ? "ur-PK" : "en-US";
-  speech.rate = 0.9;
-  speech.pitch = 1.15;
-
-  speechSynthesis.speak(speech);
-}
-
- welcome.style.display="none";
  const div=document.createElement("div");
  div.className="msg "+who;
- div.textContent=text;
+ const content=document.createElement("span");
+ content.textContent=text;
+ div.appendChild(content);
+
+ if(who==="bot"){
+  const button=document.createElement("button");
+  button.className="speaker";
+  button.textContent="🔊 Listen again";
+  button.onclick=()=>speak(text);
+  div.appendChild(button);
+ }
+
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
 }
 
-form.addEventListener("submit",async(e)=>{
- e.preventDefault();
- const message=input.value.trim();
- if(!message)return;
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  addMessage("Your browser does not support voice replies.", "bot");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ const voices=speechSynthesis.getVoices();
+ const preferred=voices.find(v=>/female|zira|samantha|susan|karen/i.test(v.name));
+ if(preferred)utterance.voice=preferred;
+ utterance.lang=/[\u0600-\u06FF]/.test(text)?"ur-PK":"en-US";
+ utterance.rate=0.95;
+ utterance.pitch=1.1;
+ speechSynthesis.speak(utterance);
+}
+
+voiceToggle.onclick=()=>{
+ voiceEnabled=!voiceEnabled;
+ voiceToggle.textContent=voiceEnabled?"🔊 Voice: ON":"🔇 Voice: OFF";
+ if(!voiceEnabled && "speechSynthesis" in window)speechSynthesis.cancel();
+};
+
+fastToggle.onclick=()=>{
+ fastMode=!fastMode;
+ fastToggle.textContent=fastMode?"Fast: ON":"Fast: OFF";
+ modeLabel.textContent=fastMode?"⚡ Fast Reply ON":"💬 Detailed Reply ON";
+};
+
+function isOwnerQuestion(message){
+ return /(who is your owner|who made you|who created you|your owner|apka owner|tumhara owner|kis ne banaya|kis nay banaya|apko kis ne banaya|aap ka malik kon|tumhara malik kon)/i.test(message);
+}
+
+async function sendMessage(message){
+ message=message.trim();
+ if(!message||busy)return;
 
  addMessage(message,"user");
  input.value="";
+ busy=true;
  send.disabled=true;
  typing.style.display="block";
 
  try{
-  const response=await fetch("/api/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message})
-  });
+  let reply;
 
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"AI request failed");
+  if(isOwnerQuestion(message)){
+   reply="My owner is Mustafa from Mandi Ahmed. ❤️";
+  }else{
+   const response=await fetch("/api/chat",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     message,
+     history:history.slice(-8),
+     fastMode
+    })
+   });
 
-  const reply=data.reply||"Sorry, I could not answer. Please try again.";
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"AI request failed");
+   if(!data.reply)throw new Error("Empty AI response");
+   reply=data.reply;
+  }
+
+  history.push({role:"user",content:message});
+  history.push({role:"assistant",content:reply});
+  history=history.slice(-16);
+
   addMessage(reply,"bot");
-speak(reply);
+  if(voiceEnabled)speak(reply);
+
  }catch(error){
-  addMessage("Sorry! MANO is temporarily unavailable. Please try again.","bot");
+  console.error("MANO error:",error);
+  addMessage("MANO is temporarily unavailable. Please check your internet and try again. ❤️","bot");
  }finally{
   typing.style.display="none";
   send.disabled=false;
+  busy=false;
   input.focus();
  }
+}
+
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ sendMessage(input.value);
 });
 
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-document.getElementById("mic").addEventListener("click",()=>{
- if(!SpeechRecognition){
-  addMessage("Voice input is not supported in this browser. Try Chrome.","bot");
+document.getElementById("quick").addEventListener("click",e=>{
+ const button=e.target.closest("button[data-prompt]");
+ if(button)sendMessage(button.dataset.prompt);
+});
+
+document.getElementById("clearChat").onclick=()=>{
+ if(busy)return;
+ chat.innerHTML="";
+ history=[];
+ const welcome=document.createElement("div");
+ welcome.className="welcome";
+ welcome.id="welcome";
+ welcome.innerHTML='<div class="cat">🐱🎧</div><h1>Hey! I\'m MANO</h1><p>Fresh chat started. ❤️</p>';
+ chat.appendChild(welcome);
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+};
+
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+document.getElementById("mic").onclick=()=>{
+ if(!Recognition){
+  addMessage("Voice typing is not supported in this browser. Try Chrome.", "bot");
   return;
  }
- const recognition=new SpeechRecognition();
+ const recognition=new Recognition();
  recognition.lang="ur-PK";
- recognition.onresult=(event)=>{
+ recognition.interimResults=false;
+ recognition.onresult=event=>{
   input.value=event.results[0][0].transcript;
  };
  recognition.onerror=()=>{
-  addMessage("Voice input could not start. Please try again.","bot");
+  addMessage("Microphone permission check karo aur dobara try karo.", "bot");
  };
  recognition.start();
-});
-
+};
 </script>
 </body>
 </html>
